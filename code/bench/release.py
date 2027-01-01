@@ -9,7 +9,7 @@ from typing import Dict, List, Optional
 
 RELEASE = Path(
     os.environ.get(
-        "ANCHOR_RELEASE_DIR", Path(__file__).resolve().parents[1] / "datasets"
+        "ANCHOR_RELEASE_DIR", Path(__file__).resolve().parents[2] / "datasets"
     )
 )
 ELEMENTS = ("who", "what", "when", "where", "why", "how")

@@ -115,7 +115,7 @@ def run_documents(
     if resume and overwrite:
         raise ValueError("Choose resume or overwrite, not both")
     run_tag = tag + "_dryrun" if dry else tag
-    outdir = Path(output_root or CODE_DIR / "outputs" / "raw") / run_tag
+    outdir = Path(output_root or CODE_DIR.parent / "outputs" / "raw") / run_tag
     outdir.mkdir(parents=True, exist_ok=True)
     outp = outdir / (name + ".jsonl")
     manifest_path = outdir / (name + ".manifest.json")
@@ -230,7 +230,7 @@ def main(argv=None):
         if os.getenv("ANCHOR_API_KEY"):
             cfg["llm"]["api_key"] = os.environ["ANCHOR_API_KEY"]
         cache = cfg["cache"]
-        cache["dir"] = str((CODE_DIR / cache["dir"]).resolve())
+        cache["dir"] = str((CODE_DIR.parent / cache["dir"]).resolve())
         from bench import release
 
         if args.release_dir:

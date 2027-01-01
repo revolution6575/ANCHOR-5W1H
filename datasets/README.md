@@ -15,9 +15,13 @@ The ten corpora contain 26,110 documents and 82,286 events. Each `<corpus>.json.
 | OEE | Chinese | 7 | 29 | OEE-CFC financial event annotations were mapped to 5W1H roles and reviewed by a model. |
 | PHEE | English | 28 | 34 | PHEE-V2 medical event annotations were mapped to 5W1H roles and reviewed by a model. |
 
+The [extraction code](../code/) reads the compressed files directly. The [annotation skill](../skill/) documents event clustering, role assignment, and review.
+
 ## Record format
 
 Each JSON file contains `schema_version` and `records`. Within a record, `Id` identifies the document, `Text` holds the source text, and `Nodes` contains the evidence spans. Events are grouped under `Event_Clusters`. Within each event, `Event_Hyperedge.Nodes` lists node IDs by role. A role can reference more than one span. The `Review` field records annotation provenance. The [corpus manifest](manifest.json) lists annotation tiers and file details.
+
+Run this example from the repository root.
 
 ```python
 import gzip

@@ -1,0 +1,4 @@
+interface:
+  display_name: "CEH-5W1H"
+  short_description: "Cluster-first 5W1H extraction into an auditable event hypergraph"
+  default_prompt: "Use $ceh-5w1h in tool-first compact mode: align any existing annotations, build one extractor packet, run structural preflight, obtain a fresh delta critic review with distinct run/context receipts, then validate and finalize. Keep cluster relations and role slots in agreement. Route failed or refused records explicitly; do not write a keyword extractor or silently discard them."

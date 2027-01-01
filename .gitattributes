@@ -1,3 +1,4 @@
 * text=auto eol=lf
 *.gz binary
 datasets/splits/*.txt -text whitespace=cr-at-eol
+skill/ceh-5w1h/** -text whitespace=cr-at-eol

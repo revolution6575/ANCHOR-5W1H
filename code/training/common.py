@@ -4,7 +4,7 @@ import tempfile
 from pathlib import Path
 
 PROJECT = Path(__file__).resolve().parents[1]
-R = Path(os.environ.get("ANCHOR_TRAIN_DIR", PROJECT / "runs" / "training")).resolve()
+R = Path(os.environ.get("ANCHOR_TRAIN_DIR", PROJECT.parent / "runs" / "training")).resolve()
 
 
 def read(path):

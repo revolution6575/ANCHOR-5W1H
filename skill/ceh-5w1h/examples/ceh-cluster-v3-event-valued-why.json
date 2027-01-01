@@ -1,0 +1,168 @@
+{
+  "schema_version": "ceh-cluster-v3",
+  "records": [
+    {
+      "Id": "EX-event-valued-why",
+      "Text": "俄罗斯认为该导弹防御系统会削弱其核威慑力。为此，俄罗斯将利用计算机建模展示该系统对其安全的危害。",
+      "Sentences": [
+        {
+          "Sentence_Id": "S1",
+          "Tag_Text": "俄罗斯认为该导弹防御系统会削弱其核威慑力。",
+          "Tag_Start": 0,
+          "Tag_End": 21
+        },
+        {
+          "Sentence_Id": "S2",
+          "Tag_Text": "为此，俄罗斯将利用计算机建模展示该系统对其安全的危害。",
+          "Tag_Start": 21,
+          "Tag_End": 48
+        }
+      ],
+      "Nodes": [
+        {
+          "Node_Id": "N1",
+          "Node_Type": "who",
+          "Tag_Text": "俄罗斯",
+          "Tag_Start": 0,
+          "Tag_End": 3,
+          "Evidence_Status": "explicit"
+        },
+        {
+          "Node_Id": "N2",
+          "Node_Type": "what",
+          "Tag_Text": "该导弹防御系统会削弱其核威慑力",
+          "Tag_Start": 5,
+          "Tag_End": 20,
+          "Evidence_Status": "explicit"
+        },
+        {
+          "Node_Id": "N3",
+          "Node_Type": "what",
+          "Tag_Text": "展示该系统对其安全的危害",
+          "Tag_Start": 35,
+          "Tag_End": 47,
+          "Evidence_Status": "explicit"
+        },
+        {
+          "Node_Id": "N4",
+          "Node_Type": "how",
+          "Tag_Text": "利用计算机建模",
+          "Tag_Start": 28,
+          "Tag_End": 35,
+          "Evidence_Status": "explicit"
+        },
+        {
+          "Node_Id": "N5",
+          "Node_Type": "why",
+          "Tag_Text": "俄罗斯认为该导弹防御系统会削弱其核威慑力",
+          "Tag_Start": 0,
+          "Tag_End": 20,
+          "Evidence_Status": "explicit",
+          "Refers_To_Event": "E1"
+        }
+      ],
+      "Event_Clusters": [
+        {
+          "Cluster_Id": "EC1",
+          "Topic": "俄罗斯对欧洲导弹防御系统的评估与应对",
+          "Central_Event": "E2",
+          "Events": [
+            {
+              "Event_Id": "E1",
+              "Event_Level": "supporting",
+              "Event_Text": "俄罗斯认为该导弹防御系统会削弱其核威慑力",
+              "Trigger": {
+                "Tag_Text": "削弱",
+                "Tag_Start": 13,
+                "Tag_End": 15
+              },
+              "Evidence": [
+                "S1"
+              ],
+              "Missing": [
+                "when",
+                "where",
+                "why",
+                "how"
+              ],
+              "Event_Hyperedge": {
+                "Hyperedge_Id": "HE1",
+                "Event": "E1",
+                "Nodes": {
+                  "who": [
+                    "N1"
+                  ],
+                  "what": [
+                    "N2"
+                  ],
+                  "when": [],
+                  "where": [],
+                  "why": [],
+                  "how": []
+                }
+              }
+            },
+            {
+              "Event_Id": "E2",
+              "Event_Level": "central",
+              "Event_Text": "俄罗斯将利用计算机建模展示该系统对其安全的危害",
+              "Trigger": {
+                "Tag_Text": "展示",
+                "Tag_Start": 35,
+                "Tag_End": 37
+              },
+              "Evidence": [
+                "S2",
+                "S1"
+              ],
+              "Missing": [
+                "when",
+                "where"
+              ],
+              "Event_Hyperedge": {
+                "Hyperedge_Id": "HE2",
+                "Event": "E2",
+                "Nodes": {
+                  "who": [
+                    "N1"
+                  ],
+                  "what": [
+                    "N3"
+                  ],
+                  "when": [],
+                  "where": [],
+                  "why": [
+                    "N5"
+                  ],
+                  "how": [
+                    "N4"
+                  ]
+                }
+              }
+            }
+          ],
+          "Relations": [
+            {
+              "Relation_Id": "R1",
+              "Relation": "motivates",
+              "Source_Event": "E1",
+              "Target_Event": "E2",
+              "Evidence": [
+                "S1",
+                "S2"
+              ]
+            }
+          ]
+        }
+      ],
+      "Cross_Cluster_Relations": [],
+      "Review": {
+        "Mode": "independent_agent",
+        "Status": "passed",
+        "Reviewer": "critic_agent",
+        "Issues_Found": [],
+        "Changes_Made": []
+      }
+    }
+  ]
+}

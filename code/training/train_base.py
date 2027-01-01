@@ -125,7 +125,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument(
         "--root",
-        default=os.environ.get("ANCHOR_TRAIN_DIR", str(R / "runs" / "training")),
+        default=os.environ.get("ANCHOR_TRAIN_DIR", str(R.parent / "runs" / "training")),
     )
     p.add_argument("--model", required=True)
     p.add_argument("--model-name", required=True)
