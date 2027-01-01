@@ -39,16 +39,16 @@ Oraciones:
 }
 ENTITY = {
     "en": prompts.ENTITY,
-    "zh": """依次填写 who、when、where，最后填写 what。用前三项区分目标事件，再回到原文选取核心动作或状态。保留必要论元、否定和情态，即使部分词语已出现在前三项。
+    "zh": """抽取这个事件的四个基础要素。
 从文档逐字复制片段。文档未陈述的要素使用空字符串，不要猜测。
 共享角色定义：
 {definitions}
 事件：“{trigger}”（句子 {ti}）
 文档：
 {doc}
-返回 JSON：{{"who":"","when":"","where":"","what":""}}
+返回 JSON：{{"who":"","what":"","when":"","where":""}}
 """,
-    "es": """Escribe who, when y where, en ese orden, y termina con what. Usa los tres primeros campos para distinguir el evento. Copia del texto la acción o el estado con sus argumentos necesarios, negación y modalidad, aunque algunas palabras figuren en otro campo.
+    "es": """Extrae los cuatro elementos básicos de este evento.
 Copia los fragmentos literalmente del documento. Si no se expresa un elemento,
 usa una cadena vacía; no lo supongas.
 Definiciones compartidas de los roles:
@@ -56,7 +56,7 @@ Definiciones compartidas de los roles:
 EVENTO: "{trigger}" (oración {ti})
 Documento:
 {doc}
-Devuelve JSON: {{"who":"","when":"","where":"","what":""}}
+Devuelve JSON: {{"who":"","what":"","when":"","where":""}}
 """,
 }
 WHY = {

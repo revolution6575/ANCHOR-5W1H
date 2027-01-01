@@ -7,9 +7,6 @@ from .schema import ENTITY_SLOTS, NO_EVIDENCE, ERROR, SPAN, Element, Event
 from bench.roles import role_defs
 
 
-DRAFT_ORDER = ("who", "when", "where", "what")
-
-
 def locate(text: str, value: str, near: int) -> int:
     best, pos = -1, text.find(value)
     while pos >= 0:
@@ -27,7 +24,7 @@ def fill_entities(
     limit = cfg["input"]["max_listed_sentences"]
     listing = prompts.numbered(parsed.sentences, limit=limit or len(parsed.sentences))
     defs = role_defs(parsed.lang)
-    definitions = "\n".join("%s: %s" % (r, defs[r]) for r in DRAFT_ORDER)
+    definitions = "\n".join("%s: %s" % (r, defs[r]) for r in ENTITY_SLOTS)
     requests = [
         languages.template("entity", parsed.lang).format(
             trigger=ev.trigger, ti=ev.sent_idx, doc=listing, definitions=definitions

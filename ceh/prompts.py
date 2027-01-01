@@ -41,7 +41,7 @@ Sentences:
 {sents}
 """
 
-ENTITY = """Write who, when and where in that order, then write what. Use the preceding three fields to distinguish the target event. Ground what in the source sentence and retain its necessary arguments, negation and modality, including words shared with another field.
+ENTITY = """Extract the four entity-typed elements of this event.
 Copy spans verbatim from the document. If the document does not state an
 element, use an empty string --- do not guess.
 
@@ -53,7 +53,7 @@ EVENT: "{trigger}" (sentence {ti})
 Document:
 {doc}
 
-Return JSON: {{"who": "", "when": "", "where": "", "what": ""}}
+Return JSON: {{"who": "", "what": "", "when": "", "where": ""}}
 """
 
 WHY = """Judge an explanation relative to one specific target event.

@@ -9,7 +9,7 @@ from ceh.parsing import ParsedDoc
 from ceh.schema import Sentence
 
 CONFIG = Path(__file__).resolve().parents[1] / "config" / "anchor.json"
-DRAFT_ORDER = ["who", "when", "where", "what"]
+DRAFT_ORDER = ["who", "what", "when", "where"]
 
 
 class RecordingClient:
@@ -33,7 +33,7 @@ class RecordingClient:
 
 
 class DraftTests(unittest.TestCase):
-    def test_one_ordered_request_per_proposal(self):
+    def test_one_joint_request_per_proposal(self):
         examples = {
             "zh": (
                 "李明周一在上海开会，随后发言。",
@@ -61,7 +61,8 @@ class DraftTests(unittest.TestCase):
             with self.subTest(lang=lang):
                 parsed = ParsedDoc(text, lang, [Sentence(0, text, 0, len(text))])
                 client = RecordingClient(
-                    triggers, dict(zip(DRAFT_ORDER, (who, when, where, triggers[0])))
+                    triggers,
+                    {"who": who, "what": triggers[0], "when": when, "where": where},
                 )
                 cfg = load_config(CONFIG)
                 cfg["cluster"]["max_events"] = 1
